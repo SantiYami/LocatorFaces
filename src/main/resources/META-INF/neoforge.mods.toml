@@ -10,10 +10,11 @@ displayName = "Locator Faces"
 displayURL = "https://github.com/SantiYami/LocatorFaces"
 logoFile = "icon.png"
 authors = "SantiYami"
-credits = "Fix based on VanillaBackport PR #541 by Aracon3. VanillaBackport by ItsBlackGear."
+credits = "Fix based on VanillaBackport PR #541 by Aracon3. Faces inspired by headlocatorbar by MCRcortex. VanillaBackport by ItsBlackGear."
 description = '''
 Client-side addon for VanillaBackport's Locator Bar.
 Draws waypoint icons above the HUD and hides them with F1 (VanillaBackport PR #541).
+With "locator_display_player_heads" enabled, player faces replace the markers and scale with distance.
 '''
 
 [[mixins]]

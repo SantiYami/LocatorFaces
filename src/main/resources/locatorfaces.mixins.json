@@ -4,7 +4,8 @@
   "package": "io.github.santiyami.locatorfaces.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "LocatorBarRendererMixin"
+    "LocatorBarRendererMixin",
+    "LocatorBarHeadsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

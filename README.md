@@ -28,6 +28,26 @@ Applies the fix from [VanillaBackport PR #541](https://github.com/ItsBlackGear/V
 - Waypoint icons render **above** the experience bar, the locator bar background and the hotbar instead of behind them.
 - The locator bar is **hidden with F1** together with the rest of the HUD.
 
+### 🙂 Player faces that scale with distance
+Inspired by [headlocatorbar](https://github.com/MCRcortex/headlocatorbar). Each player's **skin face** replaces their colored marker **at every distance**:
+
+- **Near:** the face is full icon size (9 px).
+- **Far:** it smoothly shrinks to 5 px.
+- The hat layer is drawn, and Dinnerbone/Grumm faces are upside down, as in VanillaBackport.
+- Non-player waypoints keep their normal icons.
+
+VanillaBackport's own option only shows a small bordered head when the player is close; this replaces it.
+
+#### Enabling it
+Faces use VanillaBackport's existing option, which is **off by default**. In `config/vanillabackport-client.toml`:
+
+```toml
+["Chase the Skies"]
+	locator_display_player_heads = true
+```
+
+Edit the file with the game closed, or the change may be overwritten. Set it to `false` to get the original markers back.
+
 ## 📦 Installation
 
 1. Install [NeoForge](https://neoforged.net) for Minecraft **1.21.1**.
@@ -37,7 +57,7 @@ Applies the fix from [VanillaBackport PR #541](https://github.com/ItsBlackGear/V
 Client-side only: you do not need it on the server.
 
 > [!NOTE]
-> Tested with **VanillaBackport 1.2.2** and **Platform 1.4.2**. Once VanillaBackport ships the official fix, you can remove this mod.
+> Tested with **VanillaBackport 1.2.2** and **Platform 1.4.2**. If a future VanillaBackport version changes its internals, the faces feature turns itself off and you get the normal markers instead of a crash.
 
 ## 🛠 Building
 
@@ -54,6 +74,7 @@ This is not original work: it builds on other people's projects.
 |---|---|
 | **[VanillaBackport](https://github.com/ItsBlackGear/VanillaBackport)** by [ItsBlackGear](https://github.com/ItsBlackGear) | The mod this addon extends. All the Locator Bar backport is theirs. |
 | **[PR #541](https://github.com/ItsBlackGear/VanillaBackport/pull/541)** by [Aracon3](https://github.com/Aracon3) | The render fix, applied here as a mixin. |
+| **[headlocatorbar](https://github.com/MCRcortex/headlocatorbar)** by [MCRcortex](https://github.com/MCRcortex) | The idea of distance-scaled player faces (Fabric, vanilla Locator Bar). Reimplemented from scratch for VanillaBackport; no code copied. |
 
 ## 📄 License
 
@@ -69,9 +90,9 @@ Not affiliated with VanillaBackport, Mojang Studios or Microsoft.
 **Locator Faces** es un addon de cliente para el Locator Bar de [VanillaBackport](https://github.com/ItsBlackGear/VanillaBackport) en NeoForge 1.21.1.
 
 - **Fix de renderizado:** aplica ya el [PR #541](https://github.com/ItsBlackGear/VanillaBackport/pull/541) de Aracon3. Los iconos se dibujan encima de la barra de XP y la hotbar, y el locator bar se oculta con F1.
+- **Caras de jugador:** inspirado en [headlocatorbar](https://github.com/MCRcortex/headlocatorbar) de MCRcortex. La cara de cada jugador reemplaza su marcador a cualquier distancia: mide 9 px cerca y se encoge hasta 5 px lejos. Se activa con `locator_display_player_heads = true` en `config/vanillabackport-client.toml` (viene en `false`).
 
 **Instalación:** NeoForge 1.21.1 + [VanillaBackport](https://modrinth.com/mod/vanillabackport) + [Platform](https://modrinth.com/mod/platform) desde sus páginas oficiales. Luego copia el jar de [Releases](https://github.com/SantiYami/LocatorFaces/releases/latest) en tu carpeta `mods`. Solo hace falta en el cliente.
 
-Cuando VanillaBackport publique el fix oficial, puedes quitar este mod.
 
 </details>
