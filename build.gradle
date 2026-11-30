@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = mod_version
+group = 'io.github.santiyami'
+base { archivesName = 'locatorfaces-neoforge-1.21.1' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    runs {
+        client {
+            client()
+        }
+    }
+    mods {
+        locatorfaces { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    // Solo para compilar; en el juego se usan los jars que ya tienes en mods/
+    compileOnly "maven.modrinth:vanillabackport:${vanillabackport_version_id}"
+    compileOnly "maven.modrinth:platform:${platform_version_id}"
+    // Para probar con ./gradlew runClient
+    runtimeOnly "maven.modrinth:vanillabackport:${vanillabackport_version_id}"
+    runtimeOnly "maven.modrinth:platform:${platform_version_id}"
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar {
+    manifest { attributes('Implementation-Version': project.version) }
+}

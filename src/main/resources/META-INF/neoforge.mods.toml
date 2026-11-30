@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/SantiYami/LocatorFaces/issues"
+
+[[mods]]
+modId = "locatorfaces"
+version = "${file.jarVersion}"
+displayName = "Locator Faces"
+displayURL = "https://github.com/SantiYami/LocatorFaces"
+logoFile = "icon.png"
+authors = "SantiYami"
+credits = "Fix based on VanillaBackport PR #541 by Aracon3. VanillaBackport by ItsBlackGear."
+description = '''
+Client-side addon for VanillaBackport's Locator Bar.
+Draws waypoint icons above the HUD and hides them with F1 (VanillaBackport PR #541).
+'''
+
+[[mixins]]
+config = "locatorfaces.mixins.json"
+
+[[dependencies.locatorfaces]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.locatorfaces]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.locatorfaces]]
+modId = "vanillabackport"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "CLIENT"
