@@ -25,7 +25,7 @@
 ### 🩹 Locator Bar render fix
 Applies the fix from [VanillaBackport PR #541](https://github.com/ItsBlackGear/VanillaBackport/pull/541) (issue [#531](https://github.com/ItsBlackGear/VanillaBackport/issues/531)) **now**, without waiting for an official build:
 
-- Waypoint icons render **above** the experience bar, the locator bar background and the hotbar instead of behind them, **in big modpacks too**: the icons are lifted as far forward as the HUD allows, not by a fixed amount, so many mods adding HUD layers can't hide them again.
+- Waypoint icons render **above** the locator bar background and the hotbar instead of behind them, and **behind the experience level number**, like the vanilla locator bar. This works **in big modpacks too**: the depth is worked out from NeoForge's HUD layers, not a fixed amount, so mods adding HUD layers can't hide the icons again.
 - The locator bar is **hidden with F1** together with the rest of the HUD.
 
 ### 🙂 Player faces that scale with distance
@@ -89,7 +89,7 @@ Not affiliated with VanillaBackport, Mojang Studios or Microsoft.
 
 **Locator Faces** es un addon de cliente para el Locator Bar de [VanillaBackport](https://github.com/ItsBlackGear/VanillaBackport) en NeoForge 1.21.1.
 
-- **Fix de renderizado:** aplica ya el [PR #541](https://github.com/ItsBlackGear/VanillaBackport/pull/541) de Aracon3. Los iconos se dibujan encima de la barra de XP y la hotbar, también en modpacks grandes (se suben lo más adelante que permite el HUD, no una cantidad fija), y el locator bar se oculta con F1.
+- **Fix de renderizado:** aplica ya el [PR #541](https://github.com/ItsBlackGear/VanillaBackport/pull/541) de Aracon3. Los iconos se dibujan encima del fondo del locator bar y la hotbar, pero detrás del número de nivel de experiencia, como en vanilla. Funciona también en modpacks grandes (la profundidad se calcula a partir de las capas del HUD de NeoForge, no es una cantidad fija), y el locator bar se oculta con F1.
 - **Caras de jugador:** inspirado en [headlocatorbar](https://github.com/MCRcortex/headlocatorbar) de MCRcortex. La cara de cada jugador reemplaza su marcador a cualquier distancia: mide 9 px cerca y se encoge hasta 5 px lejos. Se activa con `locator_display_player_heads = true` en `config/vanillabackport-client.toml` (viene en `false`).
 
 **Instalación:** NeoForge 1.21.1 + [VanillaBackport](https://modrinth.com/mod/vanillabackport) + [Platform](https://modrinth.com/mod/platform) desde sus páginas oficiales. Luego copia el jar de [Releases](https://github.com/SantiYami/LocatorFaces/releases/latest) en tu carpeta `mods`. Solo hace falta en el cliente.

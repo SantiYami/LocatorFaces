@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "LocatorBarRendererMixin",
-    "LocatorBarHeadsMixin"
+    "LocatorBarHeadsMixin",
+    "GuiAccessor",
+    "GuiLayerManagerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
